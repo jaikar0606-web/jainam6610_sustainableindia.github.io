@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainable Living - Pollution Awareness in India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --secondary: #1b5e20;
+            --accent: #4caf50;
+            --light: #c8e6c9;
+            --dark: #1b5e20;
+            --warning: #f57c00;
+            --danger: #d32f2f;
+            --text: #333;
+            --light-text: #f5f5f5;
+        }
+
+        body {
+            background-color: #f0f7f0;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 1rem auto 0;
+            color: #666;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .stat-card p {
+            color: #666;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-box {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-box h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .awareness-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .awareness-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .awareness-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .awareness-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .solutions {
+            background-color: var(--light);
+        }
+
+        .solutions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .solution-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .solution-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .solution-card p {
+            color: #666;
+        }
+
+        .call-to-action {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .call-to-action h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .call-to-action p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <h1>Sustainable India</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#stats">Statistics</a></li>
+                        <li><a href="#charts">Pollution Data</a></li>
+                        <li><a href="#awareness">Awareness</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Protecting Our Planet for Future Generations</h2>
+            <p>Join the movement towards sustainable living and pollution awareness in India. Together, we can make a difference for a cleaner, greener tomorrow.</p>
+            <div class="hero-buttons">
+                <a href="#charts" class="btn">View Pollution Data</a>
+                <a href="#solutions" class="btn btn-outline">Learn Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pollution in India: By the Numbers</h2>
+                <p>Understanding the scale of environmental challenges through key statistics</p>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fas fa-lungs"></i>
+                    <h3>21 of 30</h3>
+                    <p>Most polluted cities globally are in India</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-cloud"></i>
+                    <h3>140 µg/m³</h3>
+                    <p>Average PM2.5 levels in Delhi (2022)</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-water"></i>
+                    <h3>70%</h3>
+                    <p>Surface water bodies polluted</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-industry"></i>
+                    <h3>2.5%</h3>
+                    <p>Of GDP lost to pollution annually</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pollution Data Section -->
+    <section id="charts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pollution Trends in India (2019-2023)</h2>
+                <p>Visualizing the impact of pollution over the past five years</p>
+            </div>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <h3>Air Quality Index (AQI) Trends</h3>
+                    <div class="chart-container">
+                        <canvas id="airQualityChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h3>Water Pollution Levels</h3>
+                    <div class="chart-container">
+                        <canvas id="waterPollutionChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h3>Industrial Emissions</h3>
+                    <div class="chart-container">
+                        <canvas id="emissionsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h3>Waste Generation</h3>
+                    <div class="chart-container">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awareness Section -->
+    <section id="awareness">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pollution Awareness</h2>
+                <p>Understanding the causes and effects of pollution in India</p>
+            </div>
+            <div class="awareness-content">
+                <div class="awareness-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af217f?ixlib=rb-4.0.3" alt="Air Pollution">
+                    </div>
+                    <div class="card-content">
+                        <h3>Air Pollution Crisis</h3>
+                        <p>India faces a severe air quality crisis with 14 of the world's 15 most polluted cities located in the country. Vehicular emissions, industrial activities, and crop burning are major contributors.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="awareness-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3" alt="Water Pollution">
+                    </div>
+                    <div class="card-content">
+                        <h3>Water Contamination</h3>
+                        <p>Over 70% of India's surface water is contaminated. Industrial waste, untreated sewage, and agricultural runoff have severely impacted water quality, affecting millions of people.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="awareness-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3" alt="Soil Pollution">
+                    </div>
+                    <div class="card-content">
+                        <h3>Soil Degradation</h3>
+                        <p>Chemical fertilizers, pesticides, and industrial waste have led to soil degradation across India. This affects agricultural productivity and food security for the nation.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sustainable Solutions</h2>
+                <p>Practical steps towards a cleaner, greener India</p>
+            </div>
+            <div class="solutions-container">
+                <div class="solution-card">
+                    <i class="fas fa-solar-panel"></i>
+                    <h3>Renewable Energy</h3>
+                    <p>Transitioning to solar, wind, and hydroelectric power to reduce carbon emissions and dependence on fossil fuels.</p>
+                </div>
+                <div class="solution-card">
+                    <i class="fas fa-recycle"></i>
+                    <h3>Waste Management</h3>
+                    <p>Implementing comprehensive recycling programs and reducing single-use plastics to minimize waste generation.</p>
+                </div>
+                <div class="solution-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Afforestation</h3>
+                    <p>Planting trees and preserving forests to improve air quality and combat climate change.</p>
+                </div>
+                <div class="solution-card">
+                    <i class="fas fa-bus"></i>
+                    <h3>Public Transport</h3>
+                    <p>Expanding electric buses and metro systems to reduce vehicular emissions in urban areas.</p>
+                </div>
+                <div class="solution-card">
+                    <i class="fas fa-tint"></i>
+                    <h3>Water Conservation</h3>
+                    <p>Promoting rainwater harvesting and efficient irrigation techniques to preserve water resources.</p>
+                </div>
+                <div class="solution-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Organic Farming</h3>
+                    <p>Encouraging chemical-free agriculture to protect soil health and reduce water contamination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="call-to-action">
+        <div class="container">
+            <h2>Join the Movement for a Sustainable Future</h2>
+            <p>Every individual action contributes to a cleaner, healthier India. Together, we can make a significant impact on pollution levels and environmental health.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn">Take the Pledge</a>
+                <a href="#" class="btn btn-outline">Volunteer</a>
+                <a href="#" class="btn btn-outline">Donate</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sustainable India</h3>
+                    <p>Working towards a cleaner, greener future for all Indians through awareness, education, and action.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#stats">Statistics</a></li>
+                        <li><a href="#charts">Pollution Data</a></li>
+                        <li><a href="#awareness">Awareness</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Environmental Reports</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Government Initiatives</a></li>
+                        <li><a href="#">NGO Partnerships</a></li>
+                        <li><a href="#">Educational Materials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> New Delhi, India</li>
+                        <li><i class="fas fa-phone"></i> +91 12345 67890</li>
+                        <li><i class="fas fa-envelope"></i> info@sustainableindia.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Sustainable India. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for our planet</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Air Quality Chart
+        const airQualityCtx = document.getElementById('airQualityChart').getContext('2d');
+        const airQualityChart = new Chart(airQualityCtx, {
+            type: 'line',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023'],
+                datasets: [{
+                    label: 'Average AQI (Delhi)',
+                    data: [450, 380, 420, 480, 410],
+                    borderColor: '#d32f2f',
+                    backgroundColor: 'rgba(211, 47, 47, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }, {
+                    label: 'National Average AQI',
+                    data: [220, 190, 210, 230, 200],
+                    borderColor: '#1976d2',
+                    backgroundColor: 'rgba(25, 118, 210, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Air Quality Index (0-500 scale)'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 500
+                    }
+                }
+            }
+        });
+
+        // Water Pollution Chart
+        const waterPollutionCtx = document.getElementById('waterPollutionChart').getContext('2d');
+        const waterPollutionChart = new Chart(waterPollutionCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023'],
+                datasets: [{
+                    label: 'Polluted Water Bodies (%)',
+                    data: [68, 70, 72, 71, 69],
+                    backgroundColor: [
+                        'rgba(25, 118, 210, 0.7)',
+                        'rgba(33, 150, 243, 0.7)',
+                        'rgba(3, 169, 244, 0.7)',
+                        'rgba(0, 188, 212, 0.7)',
+                        'rgba(0, 150, 136, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(25, 118, 210, 1)',
+                        'rgba(33, 150, 243, 1)',
+                        'rgba(3, 169, 244, 1)',
+                        'rgba(0, 188, 212, 1)',
+                        'rgba(0, 150, 136, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Percentage of Polluted Water Bodies'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Emissions Chart
+        const emissionsCtx = document.getElementById('emissionsChart').getContext('2d');
+        const emissionsChart = new Chart(emissionsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Transportation', 'Industry', 'Agriculture', 'Residential', 'Others'],
+                datasets: [{
+                    label: 'Pollution Sources',
+                    data: [35, 25, 20, 15, 5],
+                    backgroundColor: [
+                        '#d32f2f',
+                        '#1976d2',
+                        '#388e3c',
+                        '#f57c00',
+                        '#7b1fa2'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Major Sources of Pollution in India'
+                    }
+                }
+            }
+        });
+
+        // Waste Generation Chart
+        const wasteCtx = document.getElementById('wasteChart').getContext('2d');
+        const wasteChart = new Chart(wasteCtx, {
+            type: 'line',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023'],
+                datasets: [{
+                    label: 'Municipal Solid Waste (Million Tons)',
+                    data: [62, 65, 68, 71, 74],
+                    borderColor: '#388e3c',
+                    backgroundColor: 'rgba(56, 142, 60, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Annual Municipal Solid Waste Generation'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .awareness-card, .solution-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
